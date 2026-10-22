@@ -1,5 +1,4 @@
 #![no_std]
-#![feature(const_trait_impl)]
 #![allow(clippy::unreadable_literal)]
 #![allow(clippy::doc_markdown)]
 
@@ -216,7 +215,7 @@ impl SoC {
 }
 
 /// SoC MMIO
-pub const trait MMIO: Sized {
+pub trait MMIO: Sized {
     /// get BootROM base address
     fn bootrom(self) -> u32;
     /// get devinfo (region with hwcode/subcode/...) MMIO address
@@ -714,7 +713,7 @@ impl MMIO for SoC {
 }
 
 /// SoC memory ranges
-pub const trait Memory {
+pub trait Memory {
     /// get L2 cache usable range
     fn l2_sram(self) -> Range<u32>;
     /// get DRAM start address
@@ -777,7 +776,7 @@ impl Memory for SoC {
 }
 
 /// SoC BootROM function addresses
-pub const trait BootROM: MMIO {
+pub trait BootROM: MMIO {
     fn usbdl_put_data(self) -> u32;
     fn usbdl_get_data(self) -> u32;
 }
